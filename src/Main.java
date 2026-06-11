@@ -1,6 +1,9 @@
 import account.Account;
 import account.CreditAccount;
 import account.SimpleAccount;
+import logger.Logger;
+import logger.SimpleLogger;
+import logger.SmartLogger;
 
 public class Main {
     public static void main(String[] args) {
@@ -29,6 +32,17 @@ public class Main {
 
         System.out.println("Попытка списать с счета Simple меньше баланса - " + accountSimple.pay(2000));
         System.out.println("Баланс счета Simple: " + accountSimple.getBalance());
+
+        System.out.println();
+
+        Logger loggerSmart1 = new SmartLogger();
+        loggerSmart1.log("LogSmart_1");
+
+        Logger loggerSimple1 = new SimpleLogger();
+        loggerSimple1.log("LogSimple_1");
+        loggerSimple1.log("LogSimple_2");
+        loggerSimple1.log("Log_error");
+        loggerSimple1.log("LogSimple_4");
 
     }
 }
